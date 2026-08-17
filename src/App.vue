@@ -1,9 +1,10 @@
 <template>
   <VantaBackground>
-    <Header />
+    <!-- <Header /> -->
     <Landing />
   </VantaBackground>
   <About />
+  <Projects />
 </template>
 
 <script setup lang="ts">
@@ -11,6 +12,7 @@
   import Landing from './components/sections/Landing.vue'
   import VantaBackground from './components/VantaBackground.vue'
   import About from './components/sections/About.vue'
+  import Projects from './components/sections/Projects.vue'
 </script>
 
 <style>
@@ -22,7 +24,7 @@
   }
 
   .background-black {
-    background-color: rgba(0, 23, 31, 0.75);
+    background-color: rgba(0, 23, 31, 1);
   }
 
   .font-white {

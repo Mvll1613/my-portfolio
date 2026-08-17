@@ -4,7 +4,7 @@
       <div class="flex flex-col gap-8">
         <div>
           <h1 class="text-5xl pb-3">About Me</h1>
-          <div class="border-2 rounded-xl h-0 w-150" />
+          <div class="border-2 h-0 w-150" />
         </div>
 
         <ul class="flex flex-col gap-8 text-2xl">
