@@ -1,7 +1,7 @@
 <template>
-  <section id="contact" class="flex justify-center items-center background-white min-h-screen px-6 py-28">
-    <div class="flex flex-col gap-10 xl:flex-row xl:items-center xl:gap-14">
-      <h1 class="text-5xl/16 xl:text-7xl/25 xl:w-[500px]">
+  <section id="contact" class="flex justify-center items-center background-white px-6 py-16 md:min-h-screen md:py-28">
+    <div class="flex flex-col gap-6 w-full max-w-150 xl:flex-row xl:items-center xl:gap-14 xl:w-auto xl:max-w-none">
+      <h1 class="text-4xl/12 xl:text-7xl/25 xl:w-[500px]">
         Let's start a project together!
       </h1>
 
@@ -9,7 +9,7 @@
 
       <div>
         <h2 class="text-2xl xl:text-3xl">Feel free to contact me via:</h2>
-        <ul class="flex flex-col gap-7 mt-8 text-lg xl:text-2xl">
+        <ul class="flex flex-col mt-3 text-lg divide-y divide-black/20 xl:gap-7 xl:mt-8 xl:text-2xl xl:divide-y-0">
           <li
             v-for="contact in CONTACT_DATA"
             :key="contact.alt"
@@ -18,7 +18,7 @@
               :href="contact.url"
               target="_blank"
               rel="noopener"
-              class="flex items-center gap-4 xl:gap-6 h-10 hover:text-cerulean transition-colors duration-200 ease-in-out"
+              class="flex items-center gap-4 h-17 xl:gap-6 xl:h-10 hover:text-cerulean transition-colors duration-200 ease-in-out"
             >
               <img
                 :src="contact.src"

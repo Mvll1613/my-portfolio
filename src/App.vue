@@ -24,6 +24,7 @@
   @import "tailwindcss";
 
   @theme {
+    --color-prussian-blue: #003459;
     --color-cerulean: #007EA7;
     --color-picton-blue: #00A8E8;
   }
