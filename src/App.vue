@@ -1,10 +1,12 @@
 <template>
   <VantaBackground>
-    <!-- <Header /> -->
+    <Header />
     <Landing />
   </VantaBackground>
   <About />
   <Projects />
+  <Contact />
+  <Footer />
 </template>
 
 <script setup lang="ts">
@@ -13,12 +15,19 @@
   import VantaBackground from './components/VantaBackground.vue'
   import About from './components/sections/About.vue'
   import Projects from './components/sections/Projects.vue'
+  import Contact from './components/sections/Contact.vue'
+  import Footer from './components/Footer.vue'
 </script>
 
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Alata&display=swap');
   @import "tailwindcss";
-  
+
+  @theme {
+    --color-cerulean: #007EA7;
+    --color-picton-blue: #00A8E8;
+  }
+
   body {
     font-family: 'Alata', sans-serif;
   }

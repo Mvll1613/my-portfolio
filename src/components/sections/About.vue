@@ -1,20 +1,20 @@
 <template>
-  <section id="about" class="flex items-center justify-center background-white h-screen">
-    <div class="flex gap-15">
+  <section id="about" class="flex items-center justify-center background-white min-h-screen px-6 py-28">
+    <div class="flex flex-col items-center gap-15 xl:flex-row xl:items-stretch">
       <div class="flex flex-col gap-8">
         <div>
           <h1 class="text-5xl pb-3">About Me</h1>
-          <div class="border-2 h-0 w-150" />
+          <div class="border-2 h-0 w-full xl:w-150" />
         </div>
 
-        <ul class="flex flex-col gap-8 text-2xl">
+        <ul class="flex flex-col gap-8 text-lg xl:text-2xl">
           <li
             v-for="item in ABOUT_ME_DATA"
             :key="item.label"
             class="flex"
           >
-            <span class="w-40">{{ item.label }}</span>
-            <span class="w-8">:</span>
+            <span class="w-28 xl:w-40 shrink-0">{{ item.label }}</span>
+            <span class="w-5 xl:w-8 shrink-0">:</span>
             <span>{{ item.value }}</span>
           </li>
         </ul>
