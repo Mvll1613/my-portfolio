@@ -1,20 +1,27 @@
 <template>
-  <div ref="vantaRef" class="vanta-bg">
+  <div ref="vantaRef" class="vanta-bg background-black">
     <slot />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted } from "vue"
+  import { ref, onMounted, onBeforeUnmount } from "vue"
   import * as THREE from "three"
   import NET from "vanta/dist/vanta.net.min"
 
+  type VantaEffect = {
+    resize: () => void
+    destroy: () => void
+  }
+
   const vantaRef = ref<HTMLElement | null>(null)
+  let vantaEffect: VantaEffect | null = null
+  let resizeObserver: ResizeObserver | null = null
 
   onMounted(() => {
     if (!vantaRef.value) return
 
-    NET.default({
+    vantaEffect = NET.default({
       el: vantaRef.value,
       THREE,
 
@@ -31,6 +38,15 @@
       points: 13,
       spacing: 15
     })
+
+    // Vanta only resizes with the window, but the content can grow after load, e.g. once the portrait loads
+    resizeObserver = new ResizeObserver(() => vantaEffect?.resize())
+    resizeObserver.observe(vantaRef.value)
+  })
+
+  onBeforeUnmount(() => {
+    resizeObserver?.disconnect()
+    vantaEffect?.destroy()
   })
 </script>
 
