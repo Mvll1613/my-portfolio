@@ -44,4 +44,21 @@
   .background-white {
     background-color: rgba(226, 226, 226, 1);
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="hidden"] {
+      opacity: 0;
+    }
+
+    [data-reveal="visible"] {
+      animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
 </style>

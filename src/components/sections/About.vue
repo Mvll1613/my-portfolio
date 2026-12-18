@@ -2,12 +2,18 @@
   <section id="about" class="flex items-center justify-center background-white px-6 py-16 md:min-h-screen md:py-28">
     <div class="flex flex-col gap-7 w-full max-w-100 xl:flex-row xl:gap-15 xl:w-auto xl:max-w-none">
       <div class="contents xl:flex xl:flex-col xl:gap-8">
-        <div class="order-1">
+        <div
+          v-reveal
+          class="order-1"
+        >
           <h1 class="text-[2.5rem] xl:text-5xl pb-3">About Me</h1>
           <div class="border-2 h-0 w-full xl:w-150" />
         </div>
 
-        <ul class="flex flex-col gap-4.5 order-3 text-xl xl:gap-8 xl:text-2xl">
+        <ul
+          v-reveal="100"
+          class="flex flex-col gap-4.5 order-3 text-xl xl:gap-8 xl:text-2xl"
+        >
           <li
             v-for="item in ABOUT_ME_DATA"
             :key="item.label"
@@ -19,7 +25,10 @@
           </li>
         </ul>
 
-        <div class="order-4 mt-2">
+        <div
+          v-reveal="200"
+          class="order-4 mt-2"
+        >
           <h1 class="text-2xl xl:text-3xl">FIND ME ON</h1>
           <div class="flex gap-6 mt-4 xl:gap-7">
             <img
@@ -34,7 +43,10 @@
         </div>
       </div>
 
-      <picture class="order-2">
+      <picture
+        v-reveal="150"
+        class="order-2"
+      >
         <source
           media="(min-width: 80rem)"
           srcset="/profile-pic-2.png"
@@ -51,6 +63,7 @@
 
 <script setup lang="ts">
   import { ABOUT_ME_DATA, SOCIAL_MEDIA_DATA } from '@/data/profile-data'
+  import { vReveal } from '@/directives/reveal'
 
   const handleSocMedClick = (url: string) => {
     window.open(url, '_blank')

@@ -36,11 +36,18 @@
       </svg>
     </button>
 
-    <MobileMenu
-      v-if="isMenuOpen"
-      :active-section="activeSection"
-      @close="isMenuOpen = false"
-    />
+    <Transition
+      enter-from-class="opacity-0 -translate-y-2"
+      enter-active-class="motion-safe:transition motion-safe:duration-300 motion-safe:ease-out"
+      leave-active-class="motion-safe:transition motion-safe:duration-200 motion-safe:ease-in"
+      leave-to-class="opacity-0 -translate-y-2"
+    >
+      <MobileMenu
+        v-if="isMenuOpen"
+        :active-section="activeSection"
+        @close="isMenuOpen = false"
+      />
+    </Transition>
   </header>
 </template>
 
