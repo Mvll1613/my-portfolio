@@ -5,7 +5,8 @@ const PROJECTS_DATA = [
     desc: 'A UI/UX project developed as a personal initiative during a college holiday.',
     link: 'https://www.figma.com/design/62tmAiwlE08iUKPXaLa9gN/Gibson-Mobile-E-Commerce?node-id=1-2&t=oANwvwQNIqnvXCRA-1',
     btn_logo: '/figma.png',
-    btn_text: 'Open link'
+    btn_text: 'View in Figma',
+    tags: ['Figma', 'Mobile', 'E-commerce']
   },
   {
     category: 'Full-Stack Web',
@@ -13,7 +14,8 @@ const PROJECTS_DATA = [
     desc: `A simple full-stack CRUD web app developed to support my family's small business.`,
     link: 'https://github.com/Mvll1613/damai-inn-receipt',
     btn_logo: '/github.png',
-    btn_text: 'Open link'
+    btn_text: 'View on GitHub',
+    tags: ['Full-stack', 'CRUD', 'Web app']
   },
   {
     category: 'UI/UX',
@@ -21,7 +23,8 @@ const PROJECTS_DATA = [
     desc: 'A 3rd-place UI/UX competition project developed with my college organization team.',
     link: 'https://www.figma.com/design/9Wl0pCaBvzACUWFbsf5si8/BNCC-HMM---Mockup?node-id=0-1&t=GAPUOXkfRoKcnmO2-1',
     btn_logo: '/figma.png',
-    btn_text: 'Open link'
+    btn_text: 'View in Figma',
+    tags: ['Figma', 'Team project', 'Competition']
   },
   {
     category: 'Basic Web Programming',
@@ -29,7 +32,8 @@ const PROJECTS_DATA = [
     desc: 'A personal project built to refresh my vanilla HTML, CSS, and JavaScript skills.',
     link: 'https://github.com/Mvll1613/the-simon-game',
     btn_logo: '/github.png',
-    btn_text: 'Open link'
+    btn_text: 'View on GitHub',
+    tags: ['HTML', 'CSS', 'JavaScript']
   }
 ]
 

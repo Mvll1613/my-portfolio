@@ -20,10 +20,13 @@
 </script>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Alata&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Alata&family=Inter:wght@400;500&display=swap');
   @import "tailwindcss";
 
   @theme {
+    --font-inter: 'Inter', sans-serif;
+    --color-rich-black: #00171F;
+    --color-platinum: #E2E2E2;
     --color-prussian-blue: #003459;
     --color-cerulean: #007EA7;
     --color-picton-blue: #00A8E8;
@@ -43,6 +46,19 @@
   
   .background-white {
     background-color: rgba(226, 226, 226, 1);
+  }
+
+  @layer components {
+    .dot-grid {
+      background-image: radial-gradient(circle, currentColor 1.5px, transparent 2px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    .glow {
+      background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-picton-blue) var(--glow-opacity, 14%), transparent), transparent);
+      pointer-events: none;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

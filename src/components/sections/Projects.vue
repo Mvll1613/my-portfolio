@@ -1,46 +1,91 @@
 <template>
-  <section id="projects" class="flex flex-col items-center pt-16 pb-16 md:pt-32 md:pb-20 background-black font-white min-h-screen">
-    <div
-      v-reveal
-      class="flex flex-col gap-3 items-center md:gap-6"
-    >
-      <h1 class="text-[2.5rem] md:text-5xl">My Projects</h1>
-      <div class="border-2 h-0 w-60 md:w-84" />
-    </div>
+  <section
+    id="projects"
+    class="relative overflow-hidden background-black font-white px-6 py-16 md:px-10 md:py-24 lg:py-30"
+  >
+    <div class="glow absolute top-5 right-0 size-95 lg:top-10 lg:size-130" />
+    <div class="glow absolute bottom-5 left-0 size-95 lg:left-5 lg:size-120" />
+    <DecorativeRings
+      :gap="40"
+      class="hidden top-[55%] -left-70 size-100 -translate-y-1/2 text-platinum/10 min-[91rem]:block"
+    />
+    <div class="dot-grid absolute top-16.25 right-4.25 w-17.5 h-10.5 bg-size-[14px_14px] text-platinum/20 lg:hidden" />
 
-    <div class="grid auto-rows-fr justify-items-center w-full mt-10 gap-5 px-6 md:flex md:flex-wrap md:justify-center md:mt-20 md:gap-10 lg:px-20">
+    <div class="relative max-w-150 mx-auto md:max-w-300">
+      <div class="dot-grid absolute top-0 -right-2 hidden w-32 h-16 text-platinum/20 lg:block" />
+
       <div
-        v-for="(data, index) in PROJECTS_DATA"
-        :key="index"
-        v-reveal="getCardRevealDelay(index)"
-        class="flex flex-col w-full max-w-136 border-2 p-6 rounded-sm"
+        v-reveal
+        class="-mt-1"
       >
-        <p class="text-sm mb-2 md:mb-[16px]">
-          [ {{ data.category }} ]
+        <h2 class="text-[2.5rem]/12 lg:text-5xl/14.5">My Projects</h2>
+        <div class="w-16 h-1 mt-2.5 rounded-full bg-picton-blue lg:mt-2.75" />
+        <p class="mt-5.75 font-inter text-base/6.5 text-platinum/74 lg:mt-7.5 lg:text-lg/7.5">
+          A few things I've designed and built, from Figma prototypes to working web apps.
         </p>
-        <h1 class="text-2xl mb-2 md:text-4xl md:mb-[24px]">
-          {{ data.name }}
-        </h1>
-        <p class="mb-6 md:text-xl md:mb-[48px]">
-          {{ data.desc }}
-        </p>
+      </div>
 
-        <button
-          class="flex gap-[10px] justify-center items-center w-[132px] h-11 mt-auto md:w-[120px] md:h-[40px] md:mt-0 bg-picton-blue text-white rounded-md cursor-pointer hover:bg-cerulean transition-colors duration-200 ease-in-out"
-          @click="goToProjectPage(data.link)"
+      <div class="grid gap-5 mt-7.25 md:grid-cols-2 lg:gap-8 lg:mt-10">
+        <article
+          v-for="(data, index) in PROJECTS_DATA"
+          :key="data.name"
+          v-reveal="getCardRevealDelay(index)"
+          class="flex flex-col bg-platinum/5 border border-platinum/16 rounded-2xl"
         >
-          <img
-            :src="data.btn_logo"
-            alt="btn logo"
-          >
-          <p>{{ data.btn_text }}</p>
-        </button>
+          <div class="flex justify-center items-center h-46 m-1.75 mb-0 overflow-hidden rounded-[10px] bg-linear-to-br from-[#0E3A4C] to-prussian-blue lg:h-75 lg:m-2.75 lg:mb-0">
+            <div class="flex justify-center items-center size-13.75 rounded-full bg-platinum/10 lg:size-22.5">
+              <img
+                :src="data.btn_logo"
+                alt=""
+                class="h-7 brightness-0 invert-[.89]"
+              >
+            </div>
+          </div>
+
+          <div class="flex flex-col flex-1 px-4.75 pt-3.75 pb-4.75 lg:px-7.75 lg:pt-6.75 lg:pb-7.75">
+            <p class="font-inter font-medium text-[13px]/5 tracking-[1.2px] uppercase text-picton-blue">
+              {{ data.category }}
+            </p>
+            <h3 class="mt-0.75 text-2xl lg:mt-1 lg:text-3xl">
+              {{ data.name }}
+            </h3>
+            <p class="mt-3 font-inter text-[15px]/6 text-platinum/74 lg:mt-3.5 lg:text-[17px]/7">
+              {{ data.desc }}
+            </p>
+            <ul class="flex flex-wrap gap-2 mt-4 lg:mt-3.5">
+              <li
+                v-for="tag in data.tags"
+                :key="tag"
+                class="flex items-center h-7 px-3 font-inter font-medium text-xs text-platinum/88 bg-platinum/9 rounded-full lg:h-7.5 lg:text-[13px]"
+              >
+                {{ tag }}
+              </li>
+            </ul>
+
+            <div class="pt-6 mt-auto">
+              <a
+                :href="data.link"
+                target="_blank"
+                rel="noopener"
+                class="flex justify-center items-center gap-2.5 h-11.5 px-7 text-[17px] text-white bg-cerulean rounded-lg hover:bg-prussian-blue transition-colors duration-200 ease-in-out lg:w-fit"
+              >
+                <img
+                  :src="data.btn_logo"
+                  alt=""
+                  class="size-5 object-contain"
+                >
+                {{ data.btn_text }}
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+  import DecorativeRings from '@/components/decorations/DecorativeRings.vue'
   import { PROJECTS_DATA } from '@/data/projects-data'
   import { vReveal } from '@/directives/reveal'
 
@@ -49,9 +94,5 @@
 
   const getCardRevealDelay = (index: number) => {
     return (index % CARDS_PER_ROW) * CARD_STAGGER_MS
-  }
-
-  const goToProjectPage = (link: string) => {
-    window.open(link, '_blank')
   }
 </script>
