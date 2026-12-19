@@ -32,8 +32,21 @@
           v-reveal="getCardRevealDelay(index)"
           class="flex flex-col bg-platinum/5 border border-platinum/16 rounded-2xl"
         >
-          <div class="flex justify-center items-center h-46 m-1.75 mb-0 overflow-hidden rounded-[10px] bg-linear-to-br from-[#0E3A4C] to-prussian-blue lg:h-75 lg:m-2.75 lg:mb-0">
-            <div class="flex justify-center items-center size-13.75 rounded-full bg-platinum/10 lg:size-22.5">
+          <div class="flex justify-center items-center aspect-video m-1.75 mb-0 overflow-hidden rounded-[10px] bg-linear-to-br from-[#0E3A4C] to-prussian-blue lg:m-2.75 lg:mb-0">
+            <img
+              v-if="data.thumbnail"
+              :src="data.thumbnail"
+              :alt="`${data.name} preview`"
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              class="size-full object-cover"
+            >
+            <div
+              v-else
+              class="flex justify-center items-center size-13.75 rounded-full bg-platinum/10 lg:size-22.5"
+            >
               <img
                 :src="data.btn_logo"
                 alt=""
